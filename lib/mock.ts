@@ -24,12 +24,27 @@ export const MOCK_ASSETS: Asset[] = [
   { slug:'romanee-conti-2005', name:'Romanée-Conti 2005', category:'WINE', brand:'DRC', model:'Romanée-Conti', year:2005, current_value:28000, initial_value:24000, rarity:'RARE', condition:10, description:'Borgogna mitico.', images:[{url:'/mock/wine/rc-2005.jpg', isPrimary:true}] }
 ]
 
-export function simulateMint(assetSlug:string, amount:number){
-  const tx = `MINT:${assetSlug}:${amount}:${Date.now()}`
-  ledger.push(tx)
-  return { txHash: Buffer.from(tx).toString('base64') }
+// Ledger mock per simulare le tx di mint
+const ledger: string[] = [];
+
+export function simulateMint(assetSlug: string, amount: number) {
+  const tx = `MINT:${assetSlug}:${amount}:${Date.now()}`;
+  ledger.push(tx);
+
+  // txHash in base64 (compatibile SSR/Browser)
+  let txHash: string;
+  if (typeof window === 'undefined') {
+    txHash = Buffer.from(tx).toString('base64');
+  } else {
+    txHash = typeof btoa !== 'undefined' ? btoa(tx) : Buffer.from(tx).toString('base64');
+  }
+
+  return { txHash };
 }
-export function getLedger(){ return ledger.slice(-20) }
+
+export function getLedger() {
+  return ledger.slice(-20);
+}
 
 
 
