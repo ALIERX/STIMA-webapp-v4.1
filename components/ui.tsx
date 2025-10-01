@@ -13,7 +13,17 @@ export const Card: React.FC<React.PropsWithChildren<{className?:string,title?:st
     {children}
   </div>
 )
-
+export const Stat = ({label, value, trend}:{label:string, value:string|number, trend?:number}) => (
+  <div className="p-4 rounded-xl bg-white/5 border border-white/10">
+    <div className="text-sm text-white/60">{label}</div>
+    <div className="text-2xl font-bold">{value}</div>
+    {typeof trend === 'number' && (
+      <div className={trend>=0?'text-success':'text-danger'}>
+        {trend>=0?'+':''}{trend}%
+      </div>
+    )}
+  </div>
+)
 export const SectionIntro = ({title, points}:{title:string, points:string[]}) => (
   <Card title={title}>
     <ul className="list-disc pl-5 space-y-1 text-white/80">
