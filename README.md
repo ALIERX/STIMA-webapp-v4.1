@@ -1,2 +1,10 @@
-# STIMA-webapp-v4.1
-Webapp v4.1
+# STIMA Portal Demo — Dashboard Edition
+
+Homepage ricca con donut chart (gradient + glow), KPI con sparkline, news feed e sezioni asset.
+Pronta per GitHub → Vercel. Supabase opzionale.
+
+## Avvio
+```bash
+npm install
+npm run dev
+```
